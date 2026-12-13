@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import Nav from "@/components/Nav";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "viajandoJuntos",
   description: "Carro compartido semanal en Bogotá por el precio de un pasaje (prototipo de hackatón).",
 };
+
+export const dynamic = "force-dynamic";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
@@ -22,9 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Link className="marca" href="/">
             viajando<span>Juntos</span>
           </Link>
-          <nav className="nav">
-            <Link href="/rutas">Rutas</Link>
-          </nav>
+          <Nav />
         </header>
         <main className="contenedor">{children}</main>
         <footer className="pie contenedor">viajandoJuntos · prototipo con datos ficticios de prueba.</footer>

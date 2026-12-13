@@ -1,4 +1,15 @@
-export default function Inicio() {
+import EntrarDemo from "@/components/EntrarDemo";
+import { usuarioActual } from "@/lib/sesion";
+import Link from "next/link";
+
+export default async function Inicio({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  const { error } = await searchParams;
+  let u = null;
+  try {
+    u = await usuarioActual();
+  } catch {
+    u = null;
+  }
   return (
     <>
       <section className="hero">
@@ -7,6 +18,23 @@ export default function Inicio() {
           viajandoJuntos conecta en Bogotá a conductores y pasajeros que hacen la misma ruta cada semana. Reservas tu
           cupo para la semana, confirmas cada día si vas y viajas sentado y cómodo.
         </p>
+        {error === "sin-datos" ? (
+          <div className="flash flash-error">Todavía no hay datos de prueba cargados en la base de datos.</div>
+        ) : null}
+        {u ? (
+          <div className="acciones">
+            <Link className="btn" href="/pasajero">
+              Buscar cupo
+            </Link>
+            {u.es_conductor ? (
+              <Link className="btn secundario" href="/conductor">
+                Panel del conductor
+              </Link>
+            ) : null}
+          </div>
+        ) : (
+          <EntrarDemo />
+        )}
       </section>
 
       <section className="pasos">

@@ -124,3 +124,9 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--borde); 
 .ruta-cab { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
 .datos { list-style: none; padding: 0; margin: 8px 0 0; font-size: 15px; }
 .datos li { margin: 2px 0; }
+
+.enlace { background: none; border: 0; padding: 0; color: var(--primario); text-decoration: underline; cursor: pointer; font: inherit; }
+.nav form { display: inline; }
+.entrar .acciones form { display: contents; }
+.entrar .btn { width: 100%; }
+@media (min-width: 720px) { .entrar .btn { width: auto; } }
