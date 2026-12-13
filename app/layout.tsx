@@ -23,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             viajando<span>Juntos</span>
           </Link>
           <nav className="nav">
+            <Link href="/rutas">Rutas</Link>
           </nav>
         </header>
         <main className="contenedor">{children}</main>

@@ -6,7 +6,6 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "db:setup": "tsx scripts/setup-db.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
