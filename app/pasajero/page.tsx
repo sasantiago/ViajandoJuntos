@@ -6,7 +6,8 @@ import { buscarRutas, criteriosCompletos } from "@/lib/busqueda";
 import { FUENTES, kg, pesos, TARIFA_PASAJE } from "@/lib/fuentes";
 import { explicarRutas, extraerTrayecto, iaDisponible } from "@/lib/ia";
 import { exigirUsuario } from "@/lib/sesion";
-import { diasLegibles, fechaLegible, horaLegible, semanaReservable } from "@/lib/tiempo";
+import { reservar } from "@/app/viajes/acciones";
+import { cierreReservasMs, diasLegibles, fechaLegible, horaLegible, momentoLegible, semanaReservable } from "@/lib/tiempo";
 import { nombreZona } from "@/lib/zonas";
 
 const EJEMPLO = "Vivo en Suba, trabajo en Chapinero y entro a las 8 a. m. de lunes a viernes";
@@ -121,6 +122,7 @@ async function Resultados({ texto, pasajeroId }: { texto: string; pasajeroId: nu
     <>
       {entendi}
       <h2>Rutas compatibles · semana del {fechaLegible(semana)}</h2>
+      <p className="muted">Las reservas para esta semana cierran el {momentoLegible(cierreReservasMs(semana))}.</p>
       <p>
         <TextoCitado texto={explicacion.resumen} />{" "}
         {explicacion.origen === "ia" ? <span className="etiqueta ia">Generado por IA</span> : null}
@@ -164,6 +166,13 @@ async function Resultados({ texto, pasajeroId }: { texto: string; pasajeroId: nu
                 <TextoCitado texto={explicacion.porRuta[c.ruta.id]} />
               </p>
             ) : null}
+            <form action={reservar}>
+              <input type="hidden" name="ruta_id" value={c.ruta.id} />
+              <input type="hidden" name="semana" value={semana} />
+              <button className="btn exito" type="submit" disabled={(c.ruta.disponibles ?? 0) === 0}>
+                {(c.ruta.disponibles ?? 0) === 0 ? "Sin cupos esta semana" : "Reservar la semana"}
+              </button>
+            </form>
           </RutaCard>
         ))}
       </div>

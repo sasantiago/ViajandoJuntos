@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { ejecutar, uno } from "@/lib/db";
+import { ErrorReserva, responderReserva } from "@/lib/reservas";
 import { exigirUsuario } from "@/lib/sesion";
 import { ZONAS } from "@/lib/zonas";
 
@@ -57,4 +58,18 @@ export async function despublicarRuta(formData: FormData) {
   await ejecutar("UPDATE rutas SET activa = 0 WHERE id = ? AND conductor_id = ?", [Number(formData.get("ruta_id")), u.id]);
   revalidatePath("/conductor");
   redirect("/conductor");
+}
+
+/** F1-07: el conductor acepta o rechaza una reserva semanal. */
+export async function responderSolicitud(formData: FormData) {
+  const u = await exigirUsuario("conductor");
+  const aceptar = formData.get("decision") === "aceptar";
+  try {
+    await responderReserva(Number(formData.get("reserva_id")), u.id, aceptar);
+  } catch (e) {
+    if (e instanceof ErrorReserva) redirect(`/conductor?error=${encodeURIComponent(e.message)}`);
+    throw e;
+  }
+  revalidatePath("/conductor");
+  redirect(`/conductor?ok=${encodeURIComponent(aceptar ? "Reserva aceptada: el cupo queda confirmado para la semana." : "Reserva rechazada: el cupo queda libre.")}`);
 }
