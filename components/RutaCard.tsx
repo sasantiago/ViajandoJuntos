@@ -11,9 +11,11 @@ export default function RutaCard({ r, children }: { r: Ruta; children?: React.Re
         </strong>
         {r.es_prueba ? <span className="etiqueta prueba">Dato de prueba</span> : null}
       </div>
-      <div className="muted">
-        {r.origen_ref} → {r.destino_ref}
-      </div>
+      {r.origen_ref || r.destino_ref ? (
+        <div className="muted">
+          {r.origen_ref ?? r.origenNombre} → {r.destino_ref ?? r.destinoNombre}
+        </div>
+      ) : null}
       <ul className="datos">
         <li>
           <b>Días:</b> {r.diasTxt}

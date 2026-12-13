@@ -136,3 +136,16 @@ h2 { font-size: 20px; margin: 24px 0 8px; }
 .ruta form { margin-top: 10px; }
 @media (min-width: 720px) { .grid.tres { grid-template-columns: repeat(3, 1fr); } }
 .grid.tres { display: grid; gap: 0 12px; }
+
+.comparacion { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 4px; }
+.comparacion > div { background: #f3f5f8; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; }
+.cifra { font-size: 20px; font-weight: 800; }
+.comparacion .muted { font-size: 13px; }
+details { margin: 8px 0; }
+summary { cursor: pointer; color: var(--primario); font-size: 14px; }
+.explicacion { background: #faf7fe; border-left: 3px solid #b99be6; padding: 8px 10px; border-radius: 6px; font-size: 15px; }
+.fuentes ol { padding-left: 18px; margin: 0; }
+.fuentes li { margin: 6px 0; }
+.reglas { padding-left: 32px; }
+.reglas li { margin: 8px 0; }
+.pregunta label { font-size: 17px; }
