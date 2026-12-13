@@ -1,6 +1,7 @@
 import Link from "next/link";
 import RutaCard from "@/components/RutaCard";
 import { cuposTomados, diasDeReserva } from "@/lib/diario";
+import { pagosDelPasajero } from "@/lib/pagos";
 import { reservasDelPasajero } from "@/lib/reservas";
 import { obtenerRuta } from "@/lib/rutas";
 import { exigirUsuario } from "@/lib/sesion";
@@ -27,6 +28,13 @@ export default async function MisViajes({ searchParams }: Props) {
       return { r, ruta, dias };
     }),
   );
+  const pagos = await pagosDelPasajero(u.id, lunesDe(hoyF));
+  const etiquetaPago = (rutaId: number, fecha: string) =>
+    pagos[`${rutaId}|${fecha}`] === "recibido" ? (
+      <span className="etiqueta ok">Pago recibido</span>
+    ) : (
+      <span className="etiqueta pend">Pago pendiente</span>
+    );
   const tomados = await Promise.all((await cuposTomados(u.id)).map(async (t) => ({ t, ruta: await obtenerRuta(t.ruta_id) })));
 
   return (
@@ -53,7 +61,7 @@ export default async function MisViajes({ searchParams }: Props) {
               ruta ? (
                 <RutaCard key={`t${t.id}`} r={ruta}>
                   <p>
-                    <span className="etiqueta ok">Solo {fechaLegible(t.fecha)}</span> Sale a las {ruta.horaTxt}
+                    <span className="etiqueta ok">Solo {fechaLegible(t.fecha)}</span> Sale a las {ruta.horaTxt} {etiquetaPago(t.ruta_id, t.fecha)}
                   </p>
                 </RutaCard>
               ) : null,
@@ -86,6 +94,7 @@ export default async function MisViajes({ searchParams }: Props) {
                             ) : (
                               <span className="etiqueta">Sin confirmar</span>
                             )}{" "}
+                            {d.estado !== "no_voy" ? <>{etiquetaPago(r.ruta_id, d.fecha)} </> : null}
                             {d.cupoTomado
                               ? "Otro pasajero tomó tu cupo."
                               : d.editable

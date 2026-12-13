@@ -154,3 +154,7 @@ summary { cursor: pointer; color: var(--primario); font-size: 14px; }
 .dias-viaje tr.hoy { background: #f2faf7; }
 .botones-dia { text-align: right; white-space: nowrap; }
 .botones-dia form { display: inline; }
+
+.selector-dias { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
+.selector-dias a { white-space: nowrap; padding: 6px 10px; border: 1px solid var(--borde); border-radius: 999px; text-decoration: none; background: #fff; font-size: 14px; }
+.selector-dias a.activo { background: var(--primario); color: #fff; border-color: var(--primario); }

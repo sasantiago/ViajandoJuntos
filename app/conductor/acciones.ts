@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { ejecutar, uno } from "@/lib/db";
+import { marcarPagoRecibido } from "@/lib/pagos";
 import { ErrorReserva, responderReserva } from "@/lib/reservas";
 import { exigirUsuario } from "@/lib/sesion";
 import { ZONAS } from "@/lib/zonas";
@@ -72,4 +73,18 @@ export async function responderSolicitud(formData: FormData) {
   }
   revalidatePath("/conductor");
   redirect(`/conductor?ok=${encodeURIComponent(aceptar ? "Reserva aceptada: el cupo queda confirmado para la semana." : "Reserva rechazada: el cupo queda libre.")}`);
+}
+
+/** F1-11: el conductor marca que recibió el pago por fuera de la app. */
+export async function pagoRecibido(formData: FormData) {
+  const u = await exigirUsuario("conductor");
+  const fecha = String(formData.get("fecha") ?? "");
+  try {
+    await marcarPagoRecibido(u.id, Number(formData.get("ruta_id")), Number(formData.get("pasajero_id")), fecha);
+  } catch (e) {
+    if (e instanceof ErrorReserva) redirect(`/conductor?dia=${fecha}&error=${encodeURIComponent(e.message)}#pasajeros`);
+    throw e;
+  }
+  revalidatePath("/conductor");
+  redirect(`/conductor?dia=${fecha}&ok=${encodeURIComponent("Pago marcado como recibido. El pasajero ya lo ve.")}#pasajeros`);
 }
