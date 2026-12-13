@@ -120,3 +120,7 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--borde); 
   .acciones { flex-direction: row; }
   .grid.dos { grid-template-columns: repeat(2, 1fr); }
 }
+
+.ruta-cab { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+.datos { list-style: none; padding: 0; margin: 8px 0 0; font-size: 15px; }
+.datos li { margin: 2px 0; }
