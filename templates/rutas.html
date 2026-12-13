@@ -1,9 +1,0 @@
-{% extends "base.html" %}
-{% block title %}Rutas · viajandoJuntos{% endblock %}
-{% block content %}
-<h1>Rutas semanales</h1>
-<p class="muted">Todas las rutas, conductores y vehículos son ficticios y están marcados como datos de prueba.</p>
-<div class="grid dos">
-  {% for r in rutas %}{% include "_ruta.html" %}{% endfor %}
-</div>
-{% endblock %}

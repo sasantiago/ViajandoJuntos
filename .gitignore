@@ -1,5 +1,6 @@
-__pycache__/
-*.pyc
-*.db
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
 .env
-.venv/
+.env.local
