@@ -15,6 +15,7 @@ export default async function Nav() {
         <>
           <Link href="/pasajero">Buscar cupo</Link>
           <Link href="/viajes">Mis viajes</Link>
+          <Link href="/hoy">Cupos de hoy</Link>
           {u.es_conductor ? <Link href="/conductor">Conductor</Link> : null}
           <Link href="/rutas">Rutas</Link>
           <span className="quien">

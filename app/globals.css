@@ -149,3 +149,8 @@ summary { cursor: pointer; color: var(--primario); font-size: 14px; }
 .reglas { padding-left: 32px; }
 .reglas li { margin: 8px 0; }
 .pregunta label { font-size: 17px; }
+
+.dias-viaje td { padding: 10px 4px; }
+.dias-viaje tr.hoy { background: #f2faf7; }
+.botones-dia { text-align: right; white-space: nowrap; }
+.botones-dia form { display: inline; }
